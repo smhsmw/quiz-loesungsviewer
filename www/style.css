@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #101622;
+  color: #eef2f8;
+  --surface: #192334;
+  --line: #36455a;
+  --muted: #bec9d8;
+  --accent: #ffce80;
+  --correct: #a0efc9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+main { padding-block: 4rem 2rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 750; line-height: 1.08; letter-spacing: -.045em; }
+h2 { font-size: 1.4rem; line-height: 1.25; }
+h3 { font-size: 1.1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.intro { margin-bottom: 2rem; }
+.intro p { color: var(--muted); font-size: 1.05rem; max-width: 62ch; margin-top: .75rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+.panel, #results { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+#results { min-height: 13rem; }
+.result-top p { margin-top: .55rem; }
+label { display: block; font-weight: 650; margin: 1rem 0 .45rem; }
+textarea { display: block; resize: vertical; width: 100%; padding: .8rem; font: inherit; background: #111a28; border: 1px solid #546780; border-radius: 9px; color: inherit; }
+textarea::placeholder { color: #a8b7cc; }
+.small { font-size: .9rem; margin-top: .5rem; }
+.muted, footer { color: var(--muted); }
+details { border-block: 1px solid var(--line); margin-top: 1.25rem; padding: .8rem 0; }
+summary { cursor: pointer; font-weight: 650; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+button { font: inherit; font-weight: 700; border: 1px solid transparent; border-radius: 9px; padding: .6rem .85rem; background: var(--accent); color: #22190c; cursor: pointer; }
+button:hover { background: #ffdeaa; }
+button.secondary { background: transparent; color: var(--accent); border-color: #91794f; }
+button.secondary:hover { background: #322c23; }
+button:disabled { opacity: .7; cursor: wait; }
+:focus-visible { outline: 3px solid #a6d9fd; outline-offset: 3px; }
+a { color: var(--accent); }
+#matches { display: grid; gap: .65rem; margin-top: 1rem; }
+#matches:empty { margin: 0; }
+.candidate { display: flex; align-items: center; justify-content: space-between; gap: .8rem; background: #111a28; border: 1px solid var(--line); padding: .8rem; border-radius: 9px; }
+.candidate button { flex-shrink: 0; }
+#quiz { margin-top: 1.25rem; }
+.quiz-top { margin-bottom: 1rem; }
+.quiz-top p { margin-top: .3rem; }
+.questions { padding: 0; margin: 0; list-style: none; display: grid; gap: .85rem; }
+.question { background: #111a28; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.question-type { color: var(--muted); margin-bottom: .3rem; }
+.answers { display: grid; list-style: none; padding: 0; margin: .75rem 0 0; gap: .4rem; }
+.answer { padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 7px; overflow-wrap: anywhere; }
+.answer.correct { border-color: #448e71; color: var(--correct); background: #17362e; }
+.solution { margin-top: .6rem; color: var(--correct); font-weight: 650; white-space: pre-line; overflow-wrap: anywhere; }
+.question img { display: block; max-width: 100%; max-height: 220px; object-fit: contain; margin-top: .6rem; border-radius: 7px; }
+.question .answer img { max-height: 100px; }
+.pin-visual { position: relative; max-width: 480px; margin-top: .6rem; }
+.pin-visual img { width: 100%; max-height: none; margin: 0; }
+.pin-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pin-visual svg > * { fill: #37c88955; stroke: #54f3a5; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; font-size: .9rem; }
+@media (max-width: 760px) {
+  main { padding-top: 2rem; }
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  main, footer { width: calc(100% - 24px); }
+  .candidate { flex-wrap: wrap; }
+}
