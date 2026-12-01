@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Öffentliche Kahoot-Quizze anhand einer sichtbaren Frage finden und die Lösungen ansehen.">
+  <title>Quiz-Lösungsviewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="quiz-format.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Quiz-Lösungsviewer</h1>
+      <p>Finde ein öffentliches Kahoot anhand einer sichtbaren Frage. Wähle den passenden Treffer, um alle Fragen und Lösungen zu sehen.</p>
+    </header>
+    <div class="layout">
+      <form class="panel" id="search">
+        <h2>Quiz finden</h2>
+        <label for="question">Fragetext oder öffentlicher Quizlink</label>
+        <textarea id="question" rows="3" minlength="3" maxlength="240" required placeholder="Sichtbare Frage hier einfügen" aria-describedby="question-help"></textarea>
+        <p id="question-help" class="muted small">Eine Spiel-PIN dient zum Beitreten bei Kahoot. Für die Suche brauchst du eine Frage oder den Link zur Quiz-Detailseite.</p>
+        <details>
+          <summary>Antwortoptionen zum Abgleichen</summary>
+          <label for="options">Alle angezeigten Optionen, eine pro Zeile</label>
+          <textarea id="options" rows="4" maxlength="1205" placeholder="Bei ähnlichen Treffern hilfreich"></textarea>
+        </details>
+        <div class="actions">
+          <button type="submit">Quiz suchen</button>
+          <button id="example" class="secondary" type="button">Beispielfrage einsetzen</button>
+        </div>
+      </form>
+      <section id="results" aria-labelledby="result-heading">
+        <div class="result-top">
+          <h2 id="result-heading" tabindex="-1">Suchergebnisse</h2>
+          <p id="status" role="status" class="muted">Hier erscheinen öffentliche Quizze, die zur Frage passen.</p>
+        </div>
+        <div id="matches"></div>
+        <section id="quiz" hidden aria-labelledby="quiz-title"></section>
+      </section>
+    </div>
+  </main>
+  <footer><p>Unabhängiger Viewer für den öffentlichen Kahoot-Katalog.</p></footer>
+</body>
+</html>
