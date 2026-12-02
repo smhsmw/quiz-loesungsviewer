@@ -50,9 +50,14 @@ test('requires a public quiz and matches text and optionally a complete shuffled
   assert.equal(fetch.mock.callCount(), count, 'reject invalid input before external reads');
 });
 
-test('reports a catalog failure without claiming there were no matches', async t => {
-  t.mock.method(globalThis, 'fetch', async () => Response.json({}, { status: 429 }));
-  const response = await worker.fetch(new Request('http://localhost/api/matches?q=What+is+this'), {});
-  assert.equal(response.status, 502);
-  assert.match((await response.json()).error, /Katalog/);
+test('reports upstream failures and rejects redirects without following them', async t => {
+  let upstreamStatus = 429;
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({}, { status: upstreamStatus, headers: { location: 'https://example.com' } }));
+  for (upstreamStatus of [429, 302]) {
+    const response = await worker.fetch(new Request('http://localhost/api/matches?q=What+is+this'), {});
+    assert.equal(response.status, 502);
+    assert.match((await response.json()).error, /Katalog/);
+  }
+  assert.deepEqual(fetch.mock.calls.map(call => call.arguments[1].redirect), ['manual', 'manual']);
 });
