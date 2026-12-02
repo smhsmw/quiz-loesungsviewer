@@ -24,7 +24,7 @@ class UpstreamError extends Error {}
 
 async function catalog(path = '') {
   const response = await fetch(publicCatalog + path, {
-    headers: { accept: 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(8000),
+    headers: { accept: 'application/json' }, redirect: 'manual', signal: AbortSignal.timeout(8000),
   });
   if ([401, 403, 404].includes(response.status)) return null;
   if (!response.ok) throw new UpstreamError();
