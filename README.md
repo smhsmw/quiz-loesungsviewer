@@ -1,5 +1,10 @@
 # Quiz-Lösungsviewer
 
+**[Live-Version öffnen](https://quiz-loesungsviewer-smhsmw.fitwand4.chatgpt.site/)** · Direkt im Browser, auch auf dem iPad. Ohne Anmeldung oder Installation.
+
+1. Sichtbare Kahoot-Frage einfügen und **Quiz suchen** wählen.
+2. Passendes öffentliches Quiz öffnen und die Lösungen ansehen.
+
 Öffentliches Kahoot ab der ersten sichtbaren Frage finden. Der Viewer vergleicht den Fragetext mit den ersten acht Ergebnissen des öffentlichen Katalogs und prüft auf Wunsch alle eingegebenen Antwortoptionen. Du wählst das passende Quiz anhand von Titel und Autor aus. Ein öffentlicher Quiz-Detail-Link lässt sich direkt öffnen.
 
 Die Übersicht übernimmt die Reihenfolge der veröffentlichten Quizversion. Sie markiert richtige Auswahlantworten und zeigt akzeptierte Texte, Puzzle-Reihenfolgen und Slider-Zielwerte, soweit sie in den öffentlichen Daten vorliegen. Umfragen und Folien haben keinen Lösungsschlüssel. Änderungen und eine vom Host gemischte Spielreihenfolge können von der öffentlichen Version abweichen. Bei schlechter Übereinstimmung hilft eine weitere sichtbare Frage oder der direkte öffentliche Quizlink.
